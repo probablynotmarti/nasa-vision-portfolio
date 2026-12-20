@@ -61,3 +61,13 @@ def read(path):
         if any(fields[k].shape != (2400, 2400) for k in names):
             raise ValueError(f"Wrong grid in {path.name}")
         return quality(*(fields[k][CROP] for k in names))
+
+
+def land_footprint(paths):
+    """Use the majority land/coast classification only for map context."""
+    masks = []
+    for path in paths:
+        with h5py.File(path) as file:
+            flags = file[FIELD]["QF_Cloud_Mask"][CROP]
+            masks.append(np.isin((flags >> 1) & 7, [0, 1, 5]))
+    return np.mean(masks, axis=0) >= 0.5

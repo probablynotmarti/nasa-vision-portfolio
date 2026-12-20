@@ -101,7 +101,6 @@ class SmokeTests(unittest.TestCase):
                 patch.multiple(
                     export,
                     DATA=root,
-                    OUT=root,
                     FILES=["pre"] * 13 + ["post"] * 5,
                     download=lambda: None,
                 ),
@@ -110,5 +109,5 @@ class SmokeTests(unittest.TestCase):
                 export.main()
             for name in ["carousel/lights", "lights-coverage", "lights-series"]:
                 with Image.open(root / f"{name}.png") as pic:
-                    self.assertEqual(pic.width, 1080)
+                    self.assertEqual(pic.size, (1080, 1350))
                     pic.verify()
