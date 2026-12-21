@@ -1,13 +1,23 @@
 # NASA vision portfolio
 
-Three laptop-sized Python case studies in change detection and semantic segmentation. All three demos ran on real data. Select a preview to open its full-size result.
+Eight Python projects explore real NASA observations, from Manila Bay to Webb’s first deep field. Each volume has its own setup instructions and tests.
+
+## [Volume 2 · Five computer vision projects](vol2/README.md)
+
+[Align two views of Manila](vol2/manila/README.md), [search Webb’s deep field](vol2/webb/README.md), [estimate hurricane winds](vol2/wind/README.md), [track Dimorphos](vol2/dart/README.md) or [rebuild Tycho crater in 3D](vol2/tycho/README.md).
+
+[![Seven carousel slides showing the five Volume 2 projects](outputs/carousel/vol2/overview.jpg)](outputs/carousel/vol2/slides)
+
+[Run Volume 2](vol2/README.md#reproduce-locally) · [Browse the visual assets](outputs/carousel/vol2/contact.jpg) · [See the slide guide and credits](vol2/CAROUSEL.md)
+
+## Volume 1 · Floodwater, Mars terrain and nighttime lights
 
 | [Floodwater near Porto Alegre](flood/README.md) | [Terrain seen by Curiosity](mars/README.md) | [Puerto Rico after Maria](lights/README.md) |
 | --- | --- | --- |
 | [![April and May HLS images and detected water gain](outputs/carousel/flood.png)](outputs/carousel/flood.png) | [![Curiosity image with expert and predicted classes](outputs/carousel/mars.png)](outputs/carousel/mars.png) | [![Black Marble brightness anomalies](outputs/carousel/lights.png)](outputs/carousel/lights.png) |
 | 78.9% water-gain IoU with OPERA | 35.5% mean IoU in a 24-frame pilot | 2,133 of 4,454 eligible pixels flagged for unusually low brightness |
 
-## Run locally
+### Run Volume 1 locally
 
 From the repository root, using Python 3.12 on macOS or Linux, set up an isolated environment.
 
@@ -15,7 +25,7 @@ From the repository root, using Python 3.12 on macOS or Linux, set up an isolate
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -v
+python -m unittest discover -s tests -v
 ```
 
 | Demo | Run one command | What happens |
@@ -26,7 +36,7 @@ python -m unittest discover -v
 
 Allow about 160 MiB for the flood inputs, 560 MiB for Mars and 315 MiB for Black Marble. No GPU or notebook required. The first two commands cache public downloads for offline reruns. All commands write to `outputs/` and replace their own previous exports. The tests run offline and use a temporary directory for synthetic figures.
 
-## Read the results
+### Read the Volume 1 results
 
 - [Carousel kit](CAROUSEL.md) gives the screenshot order, captions, credits and exact source lines.
 - [Flood counts](outputs/flood.json) include both methods’ unique detections. The reference uses the same underlying satellite data.
